@@ -10,7 +10,7 @@
 #define LED_PIN GPIO_NUM_2
 
 #define ALARM_HOUR 17
-#define ALARM_MINUTE 28
+#define ALARM_MINUTE 24
 
 static const char *TAG = "RTC_ALARM";
 
@@ -29,7 +29,10 @@ void init_led(void)
 // Turn OFF LED after 5 seconds
 void led_off_callback(void *arg)
 {
+    ESP_LOGI(TAG, "LED OFF callback executed");
+
     gpio_set_level(LED_PIN, 0);
+
     ESP_LOGI(TAG, "LED OFF");
 }
 
@@ -64,7 +67,7 @@ void periodic_timer_callback(void *arg)
         gpio_set_level(LED_PIN, 1);
         ESP_LOGI(TAG, "LED ON");
 
-        esp_timer_start_once(led_timer, 5000000);
+        ESP_ERROR_CHECK(esp_timer_start_once(led_timer, 5000000));
     }
 }
 
@@ -104,7 +107,7 @@ void app_main(void)
         .name = "led_timer"
     };
 
-    esp_timer_create(&led_timer_args, &led_timer);
+    ESP_ERROR_CHECK(esp_timer_create(&led_timer_args, &led_timer));
 
     // Create periodic alarm timer
     const esp_timer_create_args_t alarm_timer_args = {
@@ -112,10 +115,10 @@ void app_main(void)
         .name = "alarm_timer"
     };
 
-    esp_timer_create(&alarm_timer_args, &alarm_timer);
+    ESP_ERROR_CHECK(esp_timer_create(&alarm_timer_args, &alarm_timer));
 
-    // Check alarm every 5 seconds
-    esp_timer_start_periodic(alarm_timer, 5000000);
+    // Check alarm every 1 second
+    ESP_ERROR_CHECK(esp_timer_start_periodic(alarm_timer, 1000000));
 
     ESP_LOGI(TAG, "RTC Alarm Application Started");
 }
