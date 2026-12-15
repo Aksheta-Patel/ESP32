@@ -20,6 +20,14 @@ void app_main(void)
 
     ESP_LOGI(TAG, "SD card is ready");
 
+    // Perform SD card write operation here.
+
+    // Perform SD card read operation here.
+
+    // Close all opened files before unmounting.
+
+    ESP_LOGI(TAG, "File operations completed");
+
     ret = sd_card_unmount();
 
     if (ret != ESP_OK)
