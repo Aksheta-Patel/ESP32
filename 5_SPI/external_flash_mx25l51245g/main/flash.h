@@ -4,14 +4,19 @@
 #include <stdint.h>
 #include "esp_err.h"
 
-esp_err_t flash_init(void);      // Initialize SPI communication
+/* Flash Initialization */
+esp_err_t flash_init(void);
 
-void flash_read_id(void);   // Read Flash chip ID
+/* Read Flash ID */
+void flash_read_id(void);
 
-void flash_erase_sector(uint32_t address);     // Erase 4KB sector
+/* Read Data */
+esp_err_t flash_read_data(uint32_t address, uint8_t *data, int length);
 
-void flash_write_data(uint32_t address, uint8_t *data, int length); // Write data into Flash
+/* Erase 4 KB Sector */
+esp_err_t flash_erase_sector(uint32_t address);
 
-void flash_read_data(uint32_t address, uint8_t *data, int length);  // Read data from Flash
+/* Write Data */
+esp_err_t flash_write_data(uint32_t address, uint8_t *data, int length);
 
 #endif
