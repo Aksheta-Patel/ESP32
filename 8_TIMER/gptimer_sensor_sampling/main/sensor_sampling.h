@@ -18,4 +18,4 @@ esp_err_t sensor_sampling_init(const sensor_config_t *config);
 
 void sensor_sampling_run(void);
 
-    #endif
+#endif
