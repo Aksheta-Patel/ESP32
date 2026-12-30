@@ -6,21 +6,13 @@
 void app_main(void)
 {
     // Define different colours
-    const color_t red = { .r = 255, .g = 0, .b = 0 };
-
-    const color_t green = { .r = 0, .g = 255, .b = 0 };
-
-    const color_t blue = { .r = 0, .g = 0, .b = 255 };
-
-    const color_t yellow = { .r = 255, .g = 255, .b = 0 };
-
-    const color_t purple = { .r = 128, .g = 0, .b = 128 };
-
-    const color_t silver = { .r = 192, .g = 192, .b = 192 };
-
-    // Store colours in an array
     const color_t sample_colors[6] = {
-        red, green, blue, yellow, purple, silver
+        { .r = 255, .g = 0,   .b = 0   },  // Red
+        { .r = 0,   .g = 255, .b = 0   },  // Green
+        { .r = 0,   .g = 0,   .b = 255 },  // Blue
+        { .r = 255, .g = 255, .b = 0   },  // Yellow
+        { .r = 128, .g = 0,   .b = 128 },  // Purple
+        { .r = 192, .g = 192, .b = 192 }   // Silver
     };
 
     // Store colour names
@@ -34,18 +26,29 @@ void app_main(void)
 
     printf("Onboard RGB LED initialized\n");
 
-    // Continuously display different colours
     while (1)
     {
+        // Select each colour
         for (int i = 0; i < 6; i++)
         {
-            printf("Displaying: %s\n", color_names[i]);
+            printf("Increasing brightness: %s\n", color_names[i]);
 
-            // Pass address of current colour structure
-            ESP_ERROR_CHECK(rgb_led_set_color(&sample_colors[i]));
+            // Gradually increase brightness
+            for (int brightness = 0; brightness <= 255; brightness += 5)
+            {
+                color_t current_color;
 
-            // Wait for 2 seconds
-            vTaskDelay(pdMS_TO_TICKS(COLOR_DELAY_MS));
+                // Adjust RGB values according to brightness
+                current_color.r = (sample_colors[i].r * brightness) / 255;
+                current_color.g = (sample_colors[i].g * brightness) / 255;
+                current_color.b = (sample_colors[i].b * brightness) / 255;
+
+                // Set LED colour
+                ESP_ERROR_CHECK(rgb_led_set_color(&current_color));
+
+                // Small delay for gradual brightness
+                vTaskDelay(pdMS_TO_TICKS(50));
+            }
         }
     }
 }
